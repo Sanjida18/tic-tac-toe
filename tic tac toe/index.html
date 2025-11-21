@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="card" role="application" aria-label="Tic Tac Toe game">
+        <header>
+            <div class="title">
+                <h1>Tic Tac Toe</h1>
+                <p class="subtitle">Two-player game — Tap / click a square.</p>
+            </div>
+            <div class="controls">
+                <div class="scoreboard">
+                    <div class="score" id="scoreX">X: <strong id="xWins">0</strong></div>
+                    <div class="score" id="scoreO">O: <strong id="oWins">0</strong></div>
+                    <div class="score">Draws: <strong id="draws">0</strong></div>
+                </div>
+                <button class="btn" id="restartBtn">Reset</button>
+            </div>
+        </header>
+
+        <main class="board-wrap">
+            <div class="board" id="board"></div>
+            <div class="status" id="status">Current: <span id="playerTurn">X</span></div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

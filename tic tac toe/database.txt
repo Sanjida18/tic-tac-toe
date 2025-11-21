@@ -1,0 +1,105 @@
+### 1️⃣ Users Table
+
+```sql
+CREATE TABLE users (
+    user_id INT AUTO_INCREMENT PRIMARY KEY,  -- unique user ID
+    username VARCHAR(50) NOT NULL UNIQUE,    -- username
+    email VARCHAR(100) UNIQUE,               -- optional email
+    password_hash VARCHAR(255) NOT NULL,     -- hashed password
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+```
+
+---
+
+### 2️⃣ Game Scores Table
+
+```sql
+CREATE TABLE game_scores (
+    score_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,                     -- references users
+    x_wins INT DEFAULT 0,                     -- games won as X
+    o_wins INT DEFAULT 0,                     -- games won as O
+    draws INT DEFAULT 0,                      -- draws
+    last_played TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+);
+```
+
+---
+
+### 3️⃣ CRUD Operations
+
+#### a) **Create User**
+
+```sql
+INSERT INTO users (username, email, password_hash)
+VALUES ('alice', 'alice@example.com', 'hashed_password_here');
+
+-- Optionally create initial score entry
+INSERT INTO game_scores (user_id) VALUES (LAST_INSERT_ID());
+```
+
+#### b) **Read Users**
+
+```sql
+-- Get all users with scores
+SELECT u.user_id, u.username, u.email, s.x_wins, s.o_wins, s.draws
+FROM users u
+LEFT JOIN game_scores s ON u.user_id = s.user_id;
+
+-- Get a single user by ID
+SELECT u.username, u.email, s.x_wins, s.o_wins, s.draws
+FROM users u
+LEFT JOIN game_scores s ON u.user_id = s.user_id
+WHERE u.user_id = 1;
+```
+
+#### c) **Update User**
+
+```sql
+-- Update username or email
+UPDATE users
+SET username = 'alice_new', email = 'alice_new@example.com'
+WHERE user_id = 1;
+
+-- Update password
+UPDATE users
+SET password_hash = 'new_hashed_password'
+WHERE user_id = 1;
+```
+
+#### d) **Delete User**
+
+```sql
+DELETE FROM users
+WHERE user_id = 1;
+-- automatically deletes related scores due to ON DELETE CASCADE
+```
+
+---
+
+### 4️⃣ Update Game Scores
+
+```sql
+-- Example: user 1 wins as X
+UPDATE game_scores
+SET x_wins = x_wins + 1, last_played = CURRENT_TIMESTAMP
+WHERE user_id = 1;
+
+-- Example: user 2 draws
+UPDATE game_scores
+SET draws = draws + 1, last_played = CURRENT_TIMESTAMP
+WHERE user_id = 2;
+```
+
+---
+
+✅ **Highlights of this structure**:
+
+* `users` table stores account info securely (with hashed password)
+* `game_scores` table tracks each user’s performance
+* `ON DELETE CASCADE` keeps data clean if a user is deleted
+* Easy to query scores, leaderboard, or last played info
+
